@@ -16,6 +16,10 @@ const state = { budget: DEFAULT_BUDGET, expenses: [] };
 
 async function loadState() {
   state.budget = await db.getSetting('budget', DEFAULT_BUDGET);
+  async function loadState() {
+  state.budget = await db.getSetting('budget', DEFAULT_BUDGET);
+  state.expenses = await db.getAllExpenses();
+}
 }
 
 /* ---------- helpers ---------- */
