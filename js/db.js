@@ -1,5 +1,4 @@
 /** db.js — offline data for BAON using IndexedDB. MIT */
-
 const DB_NAME = 'baon-db';
 const DB_VERSION = 1;
 
@@ -30,7 +29,6 @@ async function run(storeName, mode, fn) {
 }
 
 /* ---------- settings (FR-01) ---------- */
-
 export async function getSetting(key, fallback = null) {
   const row = await run('settings', 'readonly', (s) => s.get(key));
   return row ? row.value : fallback;
@@ -38,6 +36,7 @@ export async function getSetting(key, fallback = null) {
 
 export const setSetting = (key, value) =>
   run('settings', 'readwrite', (s) => s.put({ key, value }));
+
 /* ---------- expenses (FR-02) ---------- */
 export const addExpense = (expense) =>
   run('expenses', 'readwrite', (s) => s.put({
